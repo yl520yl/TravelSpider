@@ -2,19 +2,57 @@
 
 《大数据分析及安全》与《机器学习 / 深度学习》两门课程的共用项目。选题为昆明市文旅评论的多源采集、清洗去重、情感与主题分析、可视化展示与安全存储；AI 侧在原有数据上从零训练字符级 TextCNN 做情感三分类，并补充对抗鲁棒性、模型文件安全与低置信度兜底三项实验。
 
-## 目录结构
+> 仓库地址：<https://github.com/yl520yl/TravelSpider> ｜ 主分支：`main`
 
+## 项目速览
+
+| 维度 | 说明 |
+|---|---|
+| 课程 | 《大数据分析及安全》期末大作业 + 《机器学习 / 深度学习》课程项目 |
+| 团队 | 云南大学软件学院，2 人组 |
+| 数据链路 | 31,833 条原始评论 → 清洗去重后 26,487 条有效语料 |
+| 技术栈 | Python 3.11 · Flask · ECharts · pandas / numpy · cryptography · PyTorch（独立环境） |
+| 代码规模 | 约 7,100 行，六类核心算法（SimHash / Jaccard / TF-IDF / 情感词典 / K-Means / PCA）全部手写 |
+| 交付物 | 六页面可视化站点 + 安全演示 + 双课程报告（图 22 张、表 8 张、问答手册 37 问） |
+
+## 获取项目（组员从这里开始）
+
+```powershell
+# 方式一：克隆（推荐，后续可直接 pull 更新）
+git clone https://github.com/yl520yl/TravelSpider.git
+cd TravelSpider-main
+
+# 方式二：不装 Git，打开仓库页面 → Code → Download ZIP，解压即用
 ```
-main.py                 命令行入口（crawl / import / clean / build / pipeline / serve / demo / status）
-config/                 YAML 配置：运行参数、采集源、POI 别名、数据表字段映射
-collector/              HTTP 客户端、优先队列调度器、站点解析器、批量导入
-processing/             归一化、SimHash/Jaccard 去重、TF-IDF、情感打分、K-Means、PCA、聚合
-security/               AES-256-GCM、JWT、审计、TLS、令牌桶、独立安全演示
-ml/                     字符级 TextCNN（导出 / 训练 / 评估 / 对抗），独立 PyTorch 环境
-models/                 模型 state_dict + SHA-256 + manifest.json
-web/                    Flask 站点（6 页面 + 9 个只读 API）与前端静态资源
-tests/                  77 项单元与端到端测试
-outputs/report/         双课程报告：大数据版（00–06）+ AI 版（ai/）
+
+已经克隆过的，拉取最新改动：
+
+```powershell
+git pull
+```
+
+仓库里已包含必要数据（`rednote_notes.csv`、`rebuildPlan/tourism-agent/data/` 下的样例表）与全部报告图表，克隆下来不用再找素材；`data/raw`、`models/*.pt`、`.localdeps`、虚拟环境、缓存等按 `.gitignore` 不入库，需要时由脚本重建。
+
+## 环境准备
+
+```powershell
+# 主环境（采集 / 分析 / 站点 / 安全模块）：Python 3.11
+python --version
+pip install -r requirements.txt
+
+# 验证安装
+python -m pytest -q
+```
+
+说明：
+
+- 主环境**不安装 PyTorch**，深度学习部分单独一套环境（见下文「深度学习扩展」），两边通过 JSON 产物和 `state_dict` 交接。
+- `requirements.txt` 里的版本是实测可用的组合（numpy 1.26 / pandas 2.0 / pyarrow 11）。如果本机已有全局包冲突，建议建虚拟环境：
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
 
 ## 快速开始
@@ -42,15 +80,42 @@ python main.py demo
 python main.py status
 ```
 
+## 目录结构
+
+```
+main.py                 命令行入口（crawl / import / clean / build / pipeline / serve / demo / status）
+config/                 YAML 配置：运行参数、采集源、POI 别名、数据表字段映射
+collector/              HTTP 客户端、优先队列调度器、站点解析器、批量导入
+processing/             归一化、SimHash/Jaccard 去重、TF-IDF、情感打分、K-Means、PCA、聚合
+security/               AES-256-GCM、JWT、审计、TLS、令牌桶、独立安全演示
+ml/                     字符级 TextCNN（导出 / 训练 / 评估 / 对抗），独立 PyTorch 环境
+models/                 模型 state_dict + SHA-256 + manifest.json（权重不入库）
+web/                    Flask 站点（6 页面 + 9 个只读 API）与前端静态资源
+tests/                  77 项单元与端到端测试
+tools/                  图表生成、Word 导出、页面截图等辅助脚本
+outputs/figures/        报告用图 22 张（fig01–fig21，另有 legacy/）
+outputs/report/         双课程报告：大数据版（00–06）+ AI 版（ai/）
+rebuildPlan/            进阶版：基于 LangGraph 多智能体的文旅问答与展示平台
+```
+
+`rebuildPlan/tourism-agent/` 是同一课题的进阶实现（方面级情感分析 ABSA、差评挖掘、个性化推荐、行程规划 + FastAPI + ECharts 前端），有自己的 README 与 `requirements.txt`，可以独立运行；只做课程作业的组员不必进入这一层。
+
 ## 深度学习扩展（AI 课程）
 
-训练与推理跑在独立的 PyTorch 环境，产物落 JSON，Flask 只读，主环境不安装 torch：
+训练与推理跑在独立的 PyTorch 环境，产物落 JSON，Flask 只读，主环境不安装 torch。先把下面命令里的 `<torch-venv>\python.exe` 换成你自己的 PyTorch 解释器路径（也可先 `python -m venv .venv-torch` 建一个独立环境，再装 `torch`）：
 
 ```powershell
-D:\develop\agent\pytorch\env\python.exe ml\export_dataset.py
-D:\develop\agent\pytorch\env\python.exe ml\train_textcnn.py
-D:\develop\agent\pytorch\env\python.exe ml\evaluate.py
-D:\develop\agent\pytorch\env\python.exe ml\attack.py
+# 1. 导出数据集（从清洗后的语料切分训练 / 验证 / 测试）
+<torch-venv>\python.exe ml\export_dataset.py
+
+# 2. 训练字符级 TextCNN
+<torch-venv>\python.exe ml\train_textcnn.py
+
+# 3. 评估（准确率、macro-F1、混淆矩阵）
+<torch-venv>\python.exe ml\evaluate.py
+
+# 4. 对抗鲁棒性实验
+<torch-venv>\python.exe ml\attack.py
 ```
 
 跑完后打开 `http://127.0.0.1:8000/ai`。模型为字符级 TextCNN（25.99 万参数），测试集 7,427 条上 accuracy 88.85%、macro-F1 72.83%。
@@ -93,3 +158,46 @@ python -m pytest -q
 ```
 
 77 项全部通过。测试覆盖解析器、去重、情感、TF-IDF、K-Means、加密、鉴权、Cookie 加固、限流、API、端到端流水线，以及 AI 侧的归一化、标签映射、词表、时间切分与混淆矩阵手算。
+
+## 文档索引
+
+| 文件 | 内容 |
+|---|---|
+| `大作业要求.md` | 课程原始要求与评分口径 |
+| `项目介绍.md` | 选题背景、系统设计、关键代码位置、数据口径（面向答辩与评审） |
+| `AI改造方案.md` | 从大数据版到 AI 版的改造思路与实验设计 |
+| `outputs/report/00-报告正文.md` | 大数据课程报告正文（七章，另有同名 `.docx`） |
+| `outputs/report/01-汇报思路与讲稿.md` | 答辩讲稿 |
+| `outputs/report/02-PPT大纲.md` | 汇报 PPT 结构 |
+| `outputs/report/04-答辩问答手册.md` | 37 个预设问题与答复 |
+| `outputs/report/05-算法原理速查.md` | 各算法公式与解释速查 |
+| `outputs/report/06-项目结构与开发过程.md` | 模块职责、开发顺序、踩坑记录 |
+| `outputs/report/ai/` | AI 课程报告、汇报方案、TextCNN 专题 |
+
+## 协作约定
+
+- 主分支 `main` 保持可运行：提交前先跑 `python -m pytest -q`，别把红着的测试推上来。
+- 各自改动走独立分支，提 PR 合并，避免直接在 `main` 上互相覆盖：
+
+```powershell
+git checkout -b feature/你的改动
+git add -A
+git commit -m "改动说明：做了什么、为什么"
+git push -u origin feature/你的改动
+```
+
+- 提交信息用中文写清「做了什么」，大改动附上影响范围（哪些模块、哪些产物会变）。
+- 数据、模型权重、虚拟环境、日志不要提交（`.gitignore` 已覆盖，别用 `git add -f` 绕开）。
+- 密钥走环境变量（如 `KUNMING_SECRET_KEY`）或本地 `.env`，`.env` 不入库；需要样例就看 `rebuildPlan/tourism-agent/.env.example`。
+
+## 常见问题
+
+**`python main.py crawl` 什么都没抓？** 默认就是 dry-run，只打印计划；要真抓必须加 `--live`。
+
+**站点起来但图表空白？** 先跑 `python main.py pipeline` 生成 `outputs/` 下的聚合 JSON，接口只读不算。
+
+**`/ai` 页面 404 或数据为空？** AI 页面依赖 `ml/` 脚本产出的 JSON，先在 PyTorch 环境里把四个脚本跑完。
+
+**装依赖时 pyarrow / numpy 报版本冲突？** 用虚拟环境重装（见「环境准备」），别混用全局包。
+
+**端口被占用？** `python main.py serve --port 8010`、`python main.py demo --port 8110` 换端口。
