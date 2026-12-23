@@ -1,0 +1,490 @@
+{
+  "distribution": {
+    "positive": 7868,
+    "negative": 2132,
+    "neutral": 1190
+  },
+  "avg_score": 0.3341,
+  "by_poi": [
+    {
+      "poi": "大理",
+      "positive": 31,
+      "neutral": 5,
+      "negative": 1,
+      "total": 37
+    },
+    {
+      "poi": "香格里拉",
+      "positive": 22,
+      "neutral": 4,
+      "negative": 1,
+      "total": 27
+    },
+    {
+      "poi": "西山",
+      "positive": 16,
+      "neutral": 2,
+      "negative": 2,
+      "total": 20
+    },
+    {
+      "poi": "丽江",
+      "positive": 11,
+      "neutral": 3,
+      "negative": 3,
+      "total": 17
+    },
+    {
+      "poi": "翠湖",
+      "positive": 10,
+      "neutral": 1,
+      "negative": 6,
+      "total": 17
+    },
+    {
+      "poi": "石林",
+      "positive": 14,
+      "neutral": 0,
+      "negative": 2,
+      "total": 16
+    },
+    {
+      "poi": "腾冲",
+      "positive": 13,
+      "neutral": 2,
+      "negative": 1,
+      "total": 16
+    },
+    {
+      "poi": "西双版纳",
+      "positive": 7,
+      "neutral": 2,
+      "negative": 1,
+      "total": 10
+    },
+    {
+      "poi": "洱海",
+      "positive": 6,
+      "neutral": 0,
+      "negative": 3,
+      "total": 9
+    },
+    {
+      "poi": "泸沽湖",
+      "positive": 6,
+      "neutral": 2,
+      "negative": 0,
+      "total": 8
+    },
+    {
+      "poi": "昆明植物园",
+      "positive": 6,
+      "neutral": 1,
+      "negative": 0,
+      "total": 7
+    },
+    {
+      "poi": "玉龙雪山",
+      "positive": 5,
+      "neutral": 1,
+      "negative": 1,
+      "total": 7
+    },
+    {
+      "poi": "梅里雪山",
+      "positive": 3,
+      "neutral": 2,
+      "negative": 0,
+      "total": 5
+    },
+    {
+      "poi": "建水",
+      "positive": 3,
+      "neutral": 0,
+      "negative": 1,
+      "total": 4
+    },
+    {
+      "poi": "云南大学",
+      "positive": 3,
+      "neutral": 0,
+      "negative": 0,
+      "total": 3
+    },
+    {
+      "poi": "苍山",
+      "positive": 2,
+      "neutral": 0,
+      "negative": 1,
+      "total": 3
+    },
+    {
+      "poi": "束河",
+      "positive": 1,
+      "neutral": 0,
+      "negative": 1,
+      "total": 2
+    },
+    {
+      "poi": "云南省博物馆",
+      "positive": 2,
+      "neutral": 0,
+      "negative": 0,
+      "total": 2
+    },
+    {
+      "poi": "普者黑",
+      "positive": 2,
+      "neutral": 0,
+      "negative": 0,
+      "total": 2
+    },
+    {
+      "poi": "元阳",
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "total": 1
+    },
+    {
+      "poi": "滇池",
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "total": 1
+    },
+    {
+      "poi": "抚仙湖",
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "total": 1
+    },
+    {
+      "poi": "双廊",
+      "positive": 1,
+      "neutral": 0,
+      "negative": 0,
+      "total": 1
+    }
+  ],
+  "by_month": [
+    {
+      "month": "2020-01",
+      "neutral": 1
+    },
+    {
+      "month": "2020-07",
+      "positive": 1
+    },
+    {
+      "month": "2020-12",
+      "neutral": 1
+    },
+    {
+      "month": "2021-03",
+      "positive": 1
+    },
+    {
+      "month": "2021-04",
+      "positive": 2
+    },
+    {
+      "month": "2021-05",
+      "positive": 1
+    },
+    {
+      "month": "2021-07",
+      "neutral": 1
+    },
+    {
+      "month": "2021-08",
+      "positive": 2
+    },
+    {
+      "month": "2021-11",
+      "positive": 4
+    },
+    {
+      "month": "2021-12",
+      "positive": 2
+    },
+    {
+      "month": "2022-01",
+      "positive": 3
+    },
+    {
+      "month": "2022-03",
+      "positive": 3,
+      "neutral": 1
+    },
+    {
+      "month": "2022-05",
+      "positive": 4
+    },
+    {
+      "month": "2022-06",
+      "positive": 2,
+      "neutral": 1
+    },
+    {
+      "month": "2022-07",
+      "positive": 5
+    },
+    {
+      "month": "2022-08",
+      "positive": 2
+    },
+    {
+      "month": "2022-09",
+      "positive": 1
+    },
+    {
+      "month": "2022-10",
+      "neutral": 1
+    },
+    {
+      "month": "2022-11",
+      "positive": 2
+    },
+    {
+      "month": "2023-02",
+      "positive": 1
+    },
+    {
+      "month": "2023-03",
+      "positive": 1
+    },
+    {
+      "month": "2023-04",
+      "positive": 4,
+      "neutral": 1
+    },
+    {
+      "month": "2023-05",
+      "positive": 3
+    },
+    {
+      "month": "2023-06",
+      "neutral": 1,
+      "positive": 1
+    },
+    {
+      "month": "2023-07",
+      "positive": 3
+    },
+    {
+      "month": "2023-08",
+      "positive": 2
+    },
+    {
+      "month": "2023-09",
+      "neutral": 2,
+      "positive": 3
+    },
+    {
+      "month": "2023-10",
+      "neutral": 2
+    },
+    {
+      "month": "2023-12",
+      "positive": 1
+    },
+    {
+      "month": "2024-01",
+      "positive": 8,
+      "neutral": 4
+    },
+    {
+      "month": "2024-02",
+      "positive": 3
+    },
+    {
+      "month": "2024-03",
+      "neutral": 5,
+      "positive": 1
+    },
+    {
+      "month": "2024-04",
+      "neutral": 6,
+      "positive": 3
+    },
+    {
+      "month": "2024-05",
+      "positive": 4,
+      "neutral": 4
+    },
+    {
+      "month": "2024-06",
+      "positive": 10,
+      "neutral": 7
+    },
+    {
+      "month": "2024-07",
+      "positive": 7,
+      "neutral": 5
+    },
+    {
+      "month": "2024-08",
+      "positive": 9,
+      "neutral": 1
+    },
+    {
+      "month": "2024-09",
+      "positive": 12,
+      "neutral": 5
+    },
+    {
+      "month": "2024-10",
+      "positive": 14,
+      "neutral": 7,
+      "negative": 1
+    },
+    {
+      "month": "2024-11",
+      "positive": 8,
+      "neutral": 5
+    },
+    {
+      "month": "2024-12",
+      "neutral": 7,
+      "positive": 5
+    },
+    {
+      "month": "2025-01",
+      "positive": 280,
+      "negative": 79,
+      "neutral": 13
+    },
+    {
+      "month": "2025-02",
+      "positive": 261,
+      "negative": 99,
+      "neutral": 6
+    },
+    {
+      "month": "2025-03",
+      "positive": 286,
+      "negative": 67,
+      "neutral": 17
+    },
+    {
+      "month": "2025-04",
+      "positive": 252,
+      "negative": 73,
+      "neutral": 9
+    },
+    {
+      "month": "2025-05",
+      "negative": 82,
+      "positive": 273,
+      "neutral": 11
+    },
+    {
+      "month": "2025-06",
+      "negative": 77,
+      "positive": 274,
+      "neutral": 22
+    },
+    {
+      "month": "2025-07",
+      "positive": 309,
+      "negative": 82,
+      "neutral": 16
+    },
+    {
+      "month": "2025-08",
+      "positive": 301,
+      "negative": 84,
+      "neutral": 22
+    },
+    {
+      "month": "2025-09",
+      "positive": 278,
+      "negative": 68,
+      "neutral": 23
+    },
+    {
+      "month": "2025-10",
+      "positive": 304,
+      "negative": 109,
+      "neutral": 23
+    },
+    {
+      "month": "2025-11",
+      "positive": 296,
+      "negative": 78,
+      "neutral": 24
+    },
+    {
+      "month": "2025-12",
+      "positive": 307,
+      "negative": 93,
+      "neutral": 29
+    },
+    {
+      "month": "2026-01",
+      "positive": 289,
+      "negative": 96,
+      "neutral": 34
+    },
+    {
+      "month": "2026-02",
+      "positive": 285,
+      "negative": 92,
+      "neutral": 28
+    },
+    {
+      "month": "2026-03",
+      "positive": 377,
+      "negative": 103,
+      "neutral": 55
+    },
+    {
+      "month": "2026-04",
+      "negative": 83,
+      "positive": 418,
+      "neutral": 89
+    },
+    {
+      "month": "2026-05",
+      "positive": 441,
+      "negative": 80,
+      "neutral": 87
+    },
+    {
+      "month": "2026-06",
+      "positive": 420,
+      "negative": 100,
+      "neutral": 109
+    },
+    {
+      "month": "2026-07",
+      "negative": 104,
+      "positive": 541,
+      "neutral": 155
+    },
+    {
+      "month": "2026-08",
+      "positive": 673,
+      "negative": 99,
+      "neutral": 243
+    },
+    {
+      "month": "2026-09",
+      "positive": 414,
+      "negative": 86,
+      "neutral": 107
+    },
+    {
+      "month": "2026-10",
+      "positive": 231,
+      "negative": 136
+    },
+    {
+      "month": "2026-11",
+      "negative": 161,
+      "positive": 220
+    }
+  ]
+}
